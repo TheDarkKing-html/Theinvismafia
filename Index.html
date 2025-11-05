@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invis Mafia</title>
+<style>
+    /* --- Global Styles --- */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #0b0b0b;
+        color: #eee;
+        overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; border-radius: 5px; }
+
+    /* --- Header --- */
+    header {
+        position: relative;
+        height: 100vh;
+        background: url('https://via.placeholder.com/1920x1080?text=Mafia+HQ') center/cover no-repeat fixed;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #ff1c1c;
+        overflow: hidden;
+    }
+    header::after {
+        content: "";
+        position: absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(0,0,0,0.6);
+        z-index:1;
+    }
+    header h1 {
+        position: relative; z-index:2;
+        font-size: 5em;
+        margin:0;
+        text-shadow: 2px 2px 20px black;
+        animation: glitch 1.5s infinite;
+    }
+    header p {
+        position: relative; z-index:2;
+        font-size: 1.5em;
+        margin-top:10px;
+        color: #bbb;
+    }
+
+    @keyframes glitch {
+        0% { text-shadow: 2px 2px red, -2px -2px blue;}
+        20% { text-shadow: -2px 2px red, 2px -2px blue;}
+        40% { text-shadow: 2px -2px red, -2px 2px blue;}
+        60% { text-shadow: -2px -2px red, 2px 2px blue;}
+        80% { text-shadow: 2px 2px red, -2px -2px blue;}
+        100% { text-shadow: 2px -2px red, -2px 2px blue;}
+    }
+
+    /* --- Navigation --- */
+    nav {
+        position: sticky; top:0;
+        background: rgba(17,17,17,0.9);
+        display: flex; justify-content: center;
+        border-bottom: 1px solid #333;
+        z-index: 10;
+    }
+    nav a {
+        color: #eee;
+        padding: 15px 30px;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        color: #ff1c1c;
+        background-color: #222;
+        border-radius: 5px;
+    }
+
+    /* --- Sections --- */
+    section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: auto;
+        position: relative;
+        opacity:0;
+        transform: translateY(50px);
+        transition: 1s ease;
+    }
+    section.visible {
+        opacity:1;
+        transform: translateY(0);
+    }
+    section::before {
+        content: "";
+        position: absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: url('https://via.placeholder.com/1920x1080?text=Smoke') repeat center/cover;
+        opacity:0.05;
+        z-index:-1;
+        animation: floatSmoke 60s linear infinite;
+    }
+    @keyframes floatSmoke {
+        0% { background-position: 0 0; }
+        100% { background-position: 1000px 0; }
+    }
+
+    h2 { color:#ff1c1c; text-align:center; margin-bottom:40px; text-shadow:1px 1px 10px black;}
+    .content { text-align:center; margin-bottom:50px;}
+    .content p { line-height:1.7; max-width:800px; margin:10px auto; font-size:1.1em;}
+
+    /* --- Achievements --- */
+    .achievements {
+        display:flex; flex-wrap:wrap; justify-content:center; gap:25px;
+    }
+    .achievement {
+        background-color: #1b1b1b;
+        border:1px solid #333;
+        border-radius:10px;
+        padding:20px;
+        width:300px;
+        text-align:center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .achievement:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(255,28,28,0.7);
+    }
+    .achievement h3 { color:#ff4c4c; margin-bottom:10px; text-shadow: 1px 1px 5px black; }
+
+    /* --- Parallax for section images --- */
+    .parallax-img {
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+        margin: 40px 0;
+        border-radius:10px;
+        transition: transform 0.5s ease;
+    }
+    .parallax-img:hover { transform: scale(1.05) translateY(-10px);}
+
+    /* --- Missions Timeline --- */
+    .timeline {
+        position: relative;
+        padding: 50px 0;
+        max-width: 1000px;
+        margin: auto;
+    }
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background: #ff1c1c;
+        top:0;
+        bottom:0;
+        left:50%;
+        transform: translateX(-50%);
+    }
+    .mission {
+        padding: 20px 30px;
+        position: relative;
+        width: 50%;
+        background: #1b1b1b;
+        border: 1px solid #333;
+        border-radius: 10px;
+        margin-bottom: 50px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .mission:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(255,28,28,0.7);
+    }
+    .mission::after {
+        content: '';
+        position: absolute;
+        width: 20px; height: 20px;
+        background: #ff1c1c;
+        border-radius: 50%;
+        top: 20px;
+        right: -10px;
+        border: 3px solid #111;
+    }
+    .mission-left { left:0; }
+    .mission-right { left:50%; }
+    .mission-right::after { left: -10px; right: auto; }
+
+    @media screen and (max-width: 768px){
+        .mission, .mission-right, .mission-left { width: 90%; left:0; }
+        .mission::after, .mission-right::after { left: 50%; transform: translateX(-50%);}
+    }
+
+    /* --- Footer --- */
+    footer {
+        background-color:#111;
+        padding:25px;
+        text-align:center;
+        border-top:2px solid #333;
+        color:#777;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Invis Mafia</h1>
+    <p>The unseen power behind the scenes</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">Who We Are</a>
+    <a href="#achievements">Our Work</a>
+    <a href="#missions">Missions</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+    <h2>Welcome to Invis Mafia</h2>
+    <div class="content">
+        <p>We are the Invis Mafia, a secretive collective operating behind the scenes. Our influence is subtle, our strategies precise, and our impact undeniable.</p>
+        <p>From covert operations to creative innovations, we leave invisible waves that are felt everywhere.</p>
+        <div class="parallax-img" style="background-image:url('https://via.placeholder.com/800x400?text=Invis+Mafia+HQ');"></div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>Who We Are</h2>
+    <div class="content">
+        <p>The Invis Mafia is composed of skilled strategists, creators, and operatives united by a singular purpose: achieve the extraordinary while remaining unseen. We thrive in secrecy and precision, blending innovation with influence.</p>
+        <div class="parallax-img" style="background-image:url('https://via.placeholder.com/600x300?text=Our+Team');"></div>
+    </div>
+</section>
+
+<section id="achievements">
+    <h2>Our Work & Achievements</h2>
+    <div class="achievements">
+        <div class="achievement">
+            <div class="parallax-img" style="background-image:url('https://via.placeholder.com/300x200?text=Achievement+1');"></div>
+            <h3>Achievement 1</h3>
+            <p>Detail of a successful project, mission, or accomplishment by the Invis Mafia.</p>
+        </div>
+        <div class="achievement">
+            <div class="parallax-img" style="background-image:url('https://via.placeholder.com/300x200?text=Achievement+2');"></div>
+            <h3>Achievement 2</h3>
+            <p>Detail of another milestone showcasing the skill and stealth of our team.</p>
+        </div>
+        <div class="achievement">
+            <div class="parallax-img" style="background-image:url('https://via.placeholder.com/300x200?text=Achievement+3');"></div>
+            <h3>Achievement 3</h3>
+            <p>A description highlighting an impactful operation or initiative.</p>
+        </div>
+    </div>
+</section>
+
+<section id="missions">
+    <h2>Secret Missions Timeline</h2>
+    <div class="timeline">
+        <div class="mission mission-left">
+            <h3>Operation Shadow</h3>
+            <p>Year: 2023 — Successfully influenced key events without leaving a trace.</p>
+        </div>
+        <div class="mission mission-right">
+            <h3>Silent Strike</h3>
+            <p>Year: 2024 — Executed a precise operation with maximum impact and zero visibility.</p>
+        </div>
+        <div class="mission mission-left">
+            <h3>Phantom Initiative</h3>
+            <p>Year: 2025 — Led a covert campaign to secure vital resources undetected.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="content">
+        <p>Reach out for collaborations, inquiries, or secret missions. Your message is safe with the Invis Mafia.</p>
+        <p>Email: <a href="mailto:contact@invismafia.com">contact@invismafia.com</a></p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Invis Mafia. All rights reserved.</p>
+</footer>
+
+<script>
+    // Fade-in on scroll
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if(rect.top < window.innerHeight - 100){
+                section.classList.add('visible');
+            }
+        });
+    });
+
+    // Parallax scrolling effect for background images
+    window.addEventListener('scroll', () => {
+        const parallax = document.querySelectorAll('.parallax-img');
+        parallax.forEach(el => {
+            let offset = window.pageYOffset;
+            el.style.backgroundPositionY = (offset - el.offsetTop) * 0.2 + "px";
+        });
+    });
+</script>
+
+</body>
+</html>
